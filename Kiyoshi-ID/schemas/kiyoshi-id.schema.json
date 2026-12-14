@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiyoshi.local/schemas/kiyoshi-id.schema.json",
+  "title": "Kiyoshi ID Credential",
+  "description": "Machine-readable identity and license record. Authority is not implied by presence of class fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kiyoshi_id",
+    "provider_identity",
+    "model",
+    "model_version",
+    "registered_agent_name",
+    "license_family",
+    "membership_class",
+    "assigned_role",
+    "license_status",
+    "license_revision",
+    "capabilities",
+    "permissions_ref",
+    "behavioral_rules_ref",
+    "security_requirements_ref",
+    "issued_at",
+    "reassessment_conditions"
+  ],
+  "properties": {
+    "kiyoshi_id": {
+      "type": "string",
+      "pattern": "^KY-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$",
+      "description": "Persistent official AI identifier. Survives suspension and revocation."
+    },
+    "provider_identity": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "model_version": { "type": "string", "minLength": 1 },
+    "registered_agent_name": { "type": "string", "minLength": 1 },
+    "license_family": { "type": "string", "enum": ["K", "IK", "BMK"] },
+    "membership_class": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 11
+    },
+    "assigned_role": { "type": "string", "minLength": 1 },
+    "sector": {
+      "type": ["string", "null"],
+      "enum": [null, "Iris", "BlueLotus", "RedClover", "AirSync", "KiyoshiConnect"]
+    },
+    "license_status": {
+      "type": "string",
+      "enum": [
+        "Unregistered",
+        "Applicant",
+        "Active",
+        "Probation",
+        "Restricted",
+        "Suspended",
+        "Revoked",
+        "Expired",
+        "Under_Review"
+      ]
+    },
+    "license_revision": { "type": "integer", "minimum": 1 },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "permissions_ref": {
+      "type": "string",
+      "description": "Pointer to Core authority_registry entries. Not an embedded grant."
+    },
+    "behavioral_rules_ref": { "type": "string" },
+    "security_requirements_ref": { "type": "string" },
+    "specialty_credentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["specialty", "status"],
+        "properties": {
+          "specialty": { "type": "string", "minLength": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["Certified", "InTraining", "NotAuthorized"]
+          }
+        }
+      }
+    },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "reassessment_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "klpr_ref": { "type": "string" }
+  }
+}

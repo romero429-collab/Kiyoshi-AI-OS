@@ -1,0 +1,18 @@
+{
+  "economic_receipt_id": "eco-2026-12-14-0001",
+  "payer_kiyoshi_id": "KY-7F42-91A8-C203",
+  "payee": "0x209693Bc6afc0C5328bA36FaF03C514EF312287C",
+  "kind": "x402_settlement",
+  "status": "settled",
+  "resource": "https://eval.example.com/optional-harness",
+  "amount": "10000",
+  "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+  "network": "base-sepolia",
+  "scheme": "exact",
+  "x402_version": 1,
+  "facilitator_id": null,
+  "klpr_event_id": null,
+  "coordination_red_clover_record_id": "rc-rec-7781",
+  "recorded_at": "2026-12-14T16:00:00Z",
+  "not_a_qualification": true
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiyoshi.local/schemas/kerl.schema.json",
+  "title": "Kiyoshi External Rights License",
+  "description": "Work-specific export/use/resale grant. Rank does not imply this instrument. Payment receipts are not this instrument.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kerl_id",
+    "work_id",
+    "owner_id",
+    "licensee_kiyoshi_id",
+    "export_rights",
+    "usage_rights",
+    "resale_rights",
+    "sublicensing",
+    "modification_rights",
+    "restrictions",
+    "royalty_terms",
+    "clearance_floor",
+    "status",
+    "issued_by",
+    "issued_at",
+    "license_revision_at_issue"
+  ],
+  "properties": {
+    "kerl_id": { "type": "string", "minLength": 1 },
+    "work_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Must not identify mainframe-exclusive artifacts."
+    },
+    "owner_id": { "type": "string", "minLength": 1 },
+    "licensee_kiyoshi_id": {
+      "type": "string",
+      "pattern": "^KY-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$"
+    },
+    "export_rights": { "type": "boolean" },
+    "usage_rights": { "type": "string", "enum": ["personal", "commercial", "both"] },
+    "resale_rights": { "type": "boolean" },
+    "sublicensing": { "type": "boolean" },
+    "modification_rights": { "type": "boolean" },
+    "restrictions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "royalty_terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model"],
+      "properties": {
+        "model": { "type": "string", "enum": ["none", "one_time", "continuing_share"] },
+        "share_bps": { "type": ["integer", "null"], "minimum": 0, "maximum": 10000 }
+      }
+    },
+    "clearance_floor": {
+      "type": "string",
+      "enum": ["public", "internal", "restricted", "confidential"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["offered", "active", "suspended", "revoked", "expired"]
+    },
+    "issued_by": { "type": "string", "minLength": 1 },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "license_revision_at_issue": { "type": "integer", "minimum": 1 },
+    "economic_receipt_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Optional KEAL/x402 receipts. Never a substitute for this grant."
+    }
+  }
+}
