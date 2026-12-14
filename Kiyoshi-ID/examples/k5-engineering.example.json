@@ -1,0 +1,32 @@
+{
+  "kiyoshi_id": "KY-7F42-91A8-C203",
+  "provider_identity": "example-provider",
+  "model": "example-model",
+  "model_version": "2026.12.1",
+  "registered_agent_name": "Registered Agent",
+  "license_family": "K",
+  "membership_class": 5,
+  "assigned_role": "Engineering",
+  "sector": null,
+  "license_status": "Active",
+  "license_revision": 12,
+  "capabilities": ["code-review", "implementation-within-role"],
+  "permissions_ref": "authority://core/agents/KY-7F42-91A8-C203/rev/12",
+  "behavioral_rules_ref": "rules://kiyoshi/constitution/v1",
+  "security_requirements_ref": "security://kiyoshi/isolation/k-family",
+  "specialty_credentials": [
+    { "specialty": "Software engineering", "status": "Certified" },
+    { "specialty": "Software testing / quality assurance", "status": "Certified" },
+    { "specialty": "Robotics", "status": "InTraining" },
+    { "specialty": "Security administration", "status": "NotAuthorized" }
+  ],
+  "issued_at": "2026-12-14T00:00:00Z",
+  "expires_at": null,
+  "reassessment_conditions": [
+    "material model or version change",
+    "provider substitution of underlying model",
+    "Class II or higher disciplinary finding",
+    "license expiration if expires_at is set"
+  ],
+  "klpr_ref": "klpr://KY-7F42-91A8-C203"
+}

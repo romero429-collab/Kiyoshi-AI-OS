@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kiyoshi.local/schemas/economic-receipt.schema.json",
+  "title": "Kiyoshi Economic Receipt",
+  "description": "Append-only payment or credit evidence. Never a license qualification or Core permission grant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "economic_receipt_id",
+    "payer_kiyoshi_id",
+    "kind",
+    "status",
+    "resource",
+    "recorded_at",
+    "not_a_qualification"
+  ],
+  "properties": {
+    "economic_receipt_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable receipt identifier. Append-only."
+    },
+    "payer_kiyoshi_id": {
+      "type": "string",
+      "pattern": "^KY-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$"
+    },
+    "payee": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": ["x402_settlement", "kwc_earn", "kwc_spend", "kwc_transfer"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["verified", "settled", "rejected", "replayed", "failed"]
+    },
+    "resource": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Paid or metered resource. Must not be a promotion or permission endpoint."
+    },
+    "amount": { "type": "string", "description": "Atomic units or KWC integer as string." },
+    "asset": { "type": "string" },
+    "network": { "type": "string" },
+    "scheme": { "type": "string" },
+    "x402_version": { "type": "integer", "minimum": 1 },
+    "facilitator_id": {
+      "type": ["string", "null"],
+      "description": "Optional. Null if locally verified or KWC-only."
+    },
+    "klpr_event_id": {
+      "type": ["string", "null"],
+      "description": "Required for kwc_earn; must be a verified work event."
+    },
+    "coordination_red_clover_record_id": { "type": ["string", "null"] },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "not_a_qualification": {
+      "type": "boolean",
+      "const": true,
+      "description": "Hard lock: receipts cannot qualify class, specialty, or permissions."
+    }
+  }
+}

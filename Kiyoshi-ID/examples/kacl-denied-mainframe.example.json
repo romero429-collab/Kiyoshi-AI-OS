@@ -1,0 +1,29 @@
+{
+  "kacl_event_id": "kacl-2026-12-14-0001",
+  "recorded_at": "2026-12-14T17:10:00Z",
+  "participants": [
+    {
+      "kiyoshi_id": null,
+      "identity_state": "unknown",
+      "role_in_session": "requester"
+    },
+    {
+      "kiyoshi_id": "KY-7F42-91A8-C203",
+      "identity_state": "registered",
+      "role_in_session": "holder"
+    }
+  ],
+  "blue_lotus_session_id": "bl-sess-4419",
+  "topic_class": "mainframe-exclusive",
+  "info_id": "info:bmk-sector-redclover-process",
+  "cue_presented": true,
+  "challenge_id": "chal-9f2c",
+  "authorization_checked": true,
+  "permissions_ref": "authority://core/agents/KY-7F42-91A8-C203/rev/12",
+  "decision": "denied",
+  "policy_refs": ["a2a-tcp:no-implied-clearance", "a2a-tcp:least-privilege"],
+  "alleged_violation": null,
+  "evidence_refs": ["msg:4419:17"],
+  "klpr_ref": "klpr://KY-7F42-91A8-C203#evt-a2a-0001",
+  "review": null
+}
